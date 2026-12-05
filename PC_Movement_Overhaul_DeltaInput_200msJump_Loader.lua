@@ -1,7 +1,7 @@
 -- PC Movement V3.2.4 / Overhaul profile
 -- Pure A/D side movement, immediate side changes, no 16ms sweep or side latch.
 -- Delta keypress/keyrelease API; original 200ms jump burst.
-local URL="https://raw.githubusercontent.com/hshsagaga1-commits/movimento-de-pc-no-mobile/e7b26b53cea9bb2e1926fe06f0f9c4dcb93cbe8c/PC_Movement_Overhaul_DeltaInput_200msJump.lua"
+local URL="https://raw.githubusercontent.com/hshsagaga1-commits/movimento-de-pc-no-mobile/50bf18ac5b8b0d17f0e0bcb739b70e61da734089/PC_Movement_Overhaul_DeltaInput_200msJump.lua"
 local VERSION="3.2.4-overhaul-delta-pure-side-200ms-jump"
 local env=getgenv()
 if env.PCMovementV32 then

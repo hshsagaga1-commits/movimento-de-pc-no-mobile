@@ -1623,7 +1623,7 @@ return function(watchPosture)
         end
         BIT_CHORD[bits]=#names==0 and "-" or table.concat(names,"+")
     end
-    local STANDING={A="A",D="D",W="W",["W+A+D"]="W+A+D"}
+    local STANDING={A="A",D="D",W="W+A+D",["W+A+D"]="W+A+D"}
     local LOW={["W+A"]="A",["W+D"]="D"}
 
     local previous=env.__PCKeyboardTouchBridgeV52Cleanup

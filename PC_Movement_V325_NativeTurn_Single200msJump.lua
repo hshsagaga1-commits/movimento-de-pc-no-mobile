@@ -1858,18 +1858,11 @@ return function(watchPosture)
         local mapped=(low and LOW or STANDING)[sector] or sector
         if mapped==target and not modeChanged then return end
 
-        local previousSide=SIDE[target]
-        local nextSide=SIDE[mapped]
-        local turning=not modeChanged and not sweepTarget and z < -0.24
-            and previousSide and nextSide and previousSide~=nextSide
+        -- No artificial 16ms A+D / W+A+D turning stage.
+        -- Hand the new chord directly to Roblox's native keyboard controller.
         target=mapped
         sweepTarget,sweepAt=nil,nil
-        if turning then
-            sweepTarget,sweepAt=mapped,now+SWEEP_STAGE_SECONDS
-            applyChord(low and "A+D" or "W+A+D",now)
-        else
-            applyChord(mapped,now)
-        end
+        applyChord(mapped,now)
     end
 
     local config=env.PCMovementV32Config
@@ -2123,7 +2116,7 @@ return function(watchPosture)
     api.GetState=function()
         return {chord=BIT_CHORD[pressed],analogX=x,analogZ=z,sweepActive=false,
             railInput="input-only-side-retention-no-physics",reverseBhopActive=jumpTouch~=nil and z>0.22,
-            reverseStrafeSide=reverseStrafeSide,originalSideSweep16ms=true,
+            reverseStrafeSide=reverseStrafeSide,originalSideSweep16ms=false,nativeDirectTurn=true,
             movementTouchActive=touch~=nil,movementTouch=touch,movementCaptures=movementCaptures,
             movementUpdates=movementUpdates,keyEvents=keyEvents,keyErrors=keyErrors,jumpRequests=jumpRequests,
             jumpPulses=jumpPulses,bufferedJumpCount=0,jumpActive=jumpConnection~=nil or spaceDown,
